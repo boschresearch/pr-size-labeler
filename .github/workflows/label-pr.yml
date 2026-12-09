@@ -9,6 +9,8 @@ on: [pull_request]
 
 jobs:
   add_pr_size_label:
+    # Only run on github.com; internal mirrors provide their own workflow.
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-24.04
     name: Check PR size
     steps:
